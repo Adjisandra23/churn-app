@@ -1,0 +1,494 @@
+{
+ "judul": "Analisis Keputusan Pelanggan Berhenti Membeli Produk F&B (Logistic Regression)",
+ "versi": 2,
+ "acuan": [
+  "2026-01-31",
+  "2026-02-28",
+  "2026-03-31",
+  "2026-04-30",
+  "2026-05-31",
+  "2026-06-30",
+  "2026-07-31"
+ ],
+ "periode_riwayat_hari": 90,
+ "aktif_hari": 60,
+ "ambang_hari": 90,
+ "jatuh_tempo_hari": 30,
+ "n_observasi": 7880,
+ "n_pelanggan": 1413,
+ "n_grup": 1021,
+ "n_berhenti": 533,
+ "persen_berhenti": 6.7639593908629445,
+ "model_utama": "(a) LR tanpa penanganan",
+ "fitur": [
+  "recency_hari",
+  "log_frek_order",
+  "log_nilai_per_order",
+  "tren_frek",
+  "satu_order",
+  "log_umur_data",
+  "is_group",
+  "sales_vacant",
+  "ganti_sales",
+  "log_jml_kategori",
+  "pct_premium",
+  "tunai",
+  "ar_pct_telat",
+  "ar_tidak_ada",
+  "hotel",
+  "musim_ramadan"
+ ],
+ "fitur_info": {
+  "recency_hari": [
+   "Recency (hari)",
+   "Hari sejak order terakhir sampai tanggal acuan",
+   "+",
+   "A. Perilaku pembelian"
+  ],
+  "log_frek_order": [
+   "Frekuensi order (log)",
+   "log(1 + jumlah hari order dalam 90 hari riwayat)",
+   "-",
+   "A. Perilaku pembelian"
+  ],
+  "log_nilai_per_order": [
+   "Nilai per order (log)",
+   "log(1 + rata-rata nilai penjualan per hari order)",
+   "-",
+   "A. Perilaku pembelian"
+  ],
+  "tren_frek": [
+   "Tren frekuensi",
+   "Order 45 hari terakhir dibanding 45 hari sebelumnya",
+   "-",
+   "A. Perilaku pembelian"
+  ],
+  "satu_order": [
+   "Hanya satu order",
+   "1 jika hanya punya satu hari order di periode riwayat",
+   "+",
+   "A. Perilaku pembelian"
+  ],
+  "log_umur_data": [
+   "Lama tercatat (log hari)",
+   "log(1 + hari sejak order pertama di data) - proksi masa berlangganan",
+   "-",
+   "B. Hubungan pelanggan"
+  ],
+  "is_group": [
+   "Anggota grup",
+   "1 jika pelanggan bagian dari grup usaha",
+   "-",
+   "B. Hubungan pelanggan"
+  ],
+  "sales_vacant": [
+   "Tanpa sales penanggung jawab",
+   "1 jika sales terakhir VACANT / OFFICE SELLING",
+   "+",
+   "B. Hubungan pelanggan"
+  ],
+  "ganti_sales": [
+   "Pernah ganti sales",
+   "1 jika lebih dari satu sales di periode riwayat",
+   "+",
+   "B. Hubungan pelanggan"
+  ],
+  "log_jml_kategori": [
+   "Jumlah kategori (log)",
+   "log(1 + jumlah kategori produk yang dibeli)",
+   "-",
+   "C. Produk"
+  ],
+  "pct_premium": [
+   "Porsi produk premium",
+   "Proporsi baris transaksi bertipe PREMIUM",
+   "?",
+   "C. Produk"
+  ],
+  "tunai": [
+   "Bayar tunai",
+   "1 jika > 50% transaksi memakai DIVISI TUNAI",
+   "+",
+   "D. Kredit dan penagihan"
+  ],
+  "ar_pct_telat": [
+   "% faktur terlambat bayar",
+   "Proporsi faktur jatuh tempo yang dibayar setelah jatuh tempo / belum lunas (potret per tanggal acuan)",
+   "+",
+   "D. Kredit dan penagihan"
+  ],
+  "ar_tidak_ada": [
+   "Tanpa faktur jatuh tempo",
+   "1 jika tidak ada faktur kredit yang jatuh tempo di periode riwayat",
+   "?",
+   "D. Kredit dan penagihan"
+  ],
+  "hotel": [
+   "Segmen hotel",
+   "1 jika KELOMPOK = HOTEL (pembanding: resto/kafe & lainnya)",
+   "?",
+   "E. Segmen dan musim"
+  ],
+  "musim_ramadan": [
+   "Porsi Ramadan di periode tunggu",
+   "Porsi hari periode tunggu yang jatuh pada Ramadan-Lebaran (kontrol musiman)",
+   "?",
+   "E. Segmen dan musim"
+  ]
+ },
+ "metrik_cv": {
+  "ROC_AUC": 0.8965743953384504,
+  "PR_AUC": 0.3760644431525522,
+  "Brier": 0.05025085305202631,
+  "recall": 0.7482176360225141,
+  "precision": 0.2868106813924397,
+  "F1": 0.4144051496267263,
+  "F2": 0.5656577878902361,
+  "top10_capture": 0.5388367729831145,
+  "lift_top10": 5.388367729831144,
+  "akurasi": 0.8566751269035533
+ },
+ "baseline_recency": {
+  "ROC_AUC": 0.8375316749366883,
+  "PR_AUC": 0.3177151885925166,
+  "Brier": 0.07271190815405457,
+  "recall": 0.4709193245778612,
+  "precision": 0.3718518518518519,
+  "F1": 0.4155629139072848,
+  "F2": 0.4470965443534022,
+  "top10_capture": 0.5121951219512195,
+  "lift_top10": 5.121951219512195,
+  "akurasi": 0.9104060913705585
+ },
+ "ambang_f2": 0.08721779986280236,
+ "batas_tinggi": 0.22228818691195013,
+ "batas_sedang": 0.03884702645841322,
+ "pr_acuan": 0.06763959390862945,
+ "odds_ratio": [
+  {
+   "kode": "recency_hari",
+   "kelompok": "A",
+   "variabel": "Recency (hari)",
+   "OR per 1 SD": 2.0475536809247536,
+   "CI 95% bawah": 1.7011729269788363,
+   "CI 95% atas": 2.4644620248654276,
+   "p (klaster)": 3.4821992332739035e-14,
+   "p (tanpa klaster)": 8.629610600691692e-31,
+   "p Holm": 5.571518773238246e-13,
+   "q FDR": 5.571518773238246e-13,
+   "arah teramati": "+",
+   "dugaan arah": "+",
+   "sig. (Holm<0,05)": "ya"
+  },
+  {
+   "kode": "log_frek_order",
+   "kelompok": "A",
+   "variabel": "Frekuensi order (log)",
+   "OR per 1 SD": 0.4279927661469124,
+   "CI 95% bawah": 0.2845391290924509,
+   "CI 95% atas": 0.6437701853461727,
+   "p (klaster)": 4.6129892139827106e-05,
+   "p (tanpa klaster)": 2.6725906184885888e-11,
+   "p Holm": 0.0006458184899575795,
+   "q FDR": 0.0002460260914124112,
+   "arah teramati": "-",
+   "dugaan arah": "-",
+   "sig. (Holm<0,05)": "ya"
+  },
+  {
+   "kode": "log_nilai_per_order",
+   "kelompok": "A",
+   "variabel": "Nilai per order (log)",
+   "OR per 1 SD": 1.0657078110131495,
+   "CI 95% bawah": 0.9148503379684123,
+   "CI 95% atas": 1.2414414591314857,
+   "p (klaster)": 0.4138215178285375,
+   "p (tanpa klaster)": 0.28253988653231565,
+   "p Holm": 1.0,
+   "q FDR": 0.5517620237713833,
+   "arah teramati": "+",
+   "dugaan arah": "-",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "tren_frek",
+   "kelompok": "A",
+   "variabel": "Tren frekuensi",
+   "OR per 1 SD": 0.9205878022599634,
+   "CI 95% bawah": 0.8171572069088355,
+   "CI 95% atas": 1.0371099887568844,
+   "p (klaster)": 0.17359878438776966,
+   "p (tanpa klaster)": 0.22809267311996118,
+   "p Holm": 1.0,
+   "q FDR": 0.3967972214577592,
+   "arah teramati": "-",
+   "dugaan arah": "-",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "satu_order",
+   "kelompok": "A",
+   "variabel": "Hanya satu order",
+   "OR per 1 SD": 0.9471256835928015,
+   "CI 95% bawah": 0.8627219716483812,
+   "CI 95% atas": 1.0397869649791882,
+   "p (klaster)": 0.2539952897009039,
+   "p (tanpa klaster)": 0.20906075976854022,
+   "p Holm": 1.0,
+   "q FDR": 0.45154718169049585,
+   "arah teramati": "-",
+   "dugaan arah": "+",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "log_umur_data",
+   "kelompok": "B",
+   "variabel": "Lama tercatat (log hari)",
+   "OR per 1 SD": 0.7460605839806502,
+   "CI 95% bawah": 0.6490059521532682,
+   "CI 95% atas": 0.8576291066712769,
+   "p (klaster)": 3.7904968594780074e-05,
+   "p (tanpa klaster)": 8.49104475063284e-08,
+   "p Holm": 0.0005685745289217011,
+   "q FDR": 0.0002460260914124112,
+   "arah teramati": "-",
+   "dugaan arah": "-",
+   "sig. (Holm<0,05)": "ya"
+  },
+  {
+   "kode": "is_group",
+   "kelompok": "B",
+   "variabel": "Anggota grup",
+   "OR per 1 SD": 1.166833071650116,
+   "CI 95% bawah": 0.9889054313341018,
+   "CI 95% atas": 1.3767741322440592,
+   "p (klaster)": 0.06757954186505923,
+   "p (tanpa klaster)": 0.008702159665506685,
+   "p Holm": 0.7433749605156514,
+   "q FDR": 0.18021211164015793,
+   "arah teramati": "+",
+   "dugaan arah": "-",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "sales_vacant",
+   "kelompok": "B",
+   "variabel": "Tanpa sales penanggung jawab",
+   "OR per 1 SD": 1.0042354946616319,
+   "CI 95% bawah": 0.9061709186810121,
+   "CI 95% atas": 1.1129124847729728,
+   "p (klaster)": 0.935745184680671,
+   "p (tanpa klaster)": 0.9256461326571084,
+   "p Holm": 1.0,
+   "q FDR": 0.9761697498047944,
+   "arah teramati": "+",
+   "dugaan arah": "+",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "ganti_sales",
+   "kelompok": "B",
+   "variabel": "Pernah ganti sales",
+   "OR per 1 SD": 0.923905442621484,
+   "CI 95% bawah": 0.7649739734371926,
+   "CI 95% atas": 1.1158566128337493,
+   "p (klaster)": 0.41121200605322594,
+   "p (tanpa klaster)": 0.2942839864594522,
+   "p Holm": 1.0,
+   "q FDR": 0.5517620237713833,
+   "arah teramati": "-",
+   "dugaan arah": "+",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "log_jml_kategori",
+   "kelompok": "C",
+   "variabel": "Jumlah kategori (log)",
+   "OR per 1 SD": 0.9970560174077323,
+   "CI 95% bawah": 0.8216843103166784,
+   "CI 95% atas": 1.2098572278516948,
+   "p (klaster)": 0.9761697498047944,
+   "p (tanpa klaster)": 0.9682140075611438,
+   "p Holm": 1.0,
+   "q FDR": 0.9761697498047944,
+   "arah teramati": "-",
+   "dugaan arah": "-",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "pct_premium",
+   "kelompok": "C",
+   "variabel": "Porsi produk premium",
+   "OR per 1 SD": 1.109225639395544,
+   "CI 95% bawah": 0.9319117540031786,
+   "CI 95% atas": 1.3202768543342749,
+   "p (klaster)": 0.243426446821968,
+   "p (tanpa klaster)": 0.06252416905765304,
+   "p Holm": 1.0,
+   "q FDR": 0.45154718169049585,
+   "arah teramati": "+",
+   "dugaan arah": "?",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "tunai",
+   "kelompok": "D",
+   "variabel": "Bayar tunai",
+   "OR per 1 SD": 1.2517814958418014,
+   "CI 95% bawah": 1.0894579287157555,
+   "CI 95% atas": 1.4382904305254398,
+   "p (klaster)": 0.0015292550369314303,
+   "p (tanpa klaster)": 6.656846649636294e-06,
+   "p Holm": 0.019880315480108594,
+   "q FDR": 0.006117020147725721,
+   "arah teramati": "+",
+   "dugaan arah": "+",
+   "sig. (Holm<0,05)": "ya"
+  },
+  {
+   "kode": "ar_pct_telat",
+   "kelompok": "D",
+   "variabel": "% faktur terlambat bayar",
+   "OR per 1 SD": 1.013617156942258,
+   "CI 95% bawah": 0.8681288604339722,
+   "CI 95% atas": 1.1834875992189748,
+   "p (klaster)": 0.8641514619569506,
+   "p (tanpa klaster)": 0.836417062562398,
+   "p Holm": 1.0,
+   "q FDR": 0.9761697498047944,
+   "arah teramati": "+",
+   "dugaan arah": "+",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "ar_tidak_ada",
+   "kelompok": "D",
+   "variabel": "Tanpa faktur jatuh tempo",
+   "OR per 1 SD": 1.1378261718538223,
+   "CI 95% bawah": 1.017759567352605,
+   "CI 95% atas": 1.2720572116292275,
+   "p (klaster)": 0.0232464040883912,
+   "p (tanpa klaster)": 0.012110070966489002,
+   "p Holm": 0.2789568490606944,
+   "q FDR": 0.07438849308285184,
+   "arah teramati": "+",
+   "dugaan arah": "?",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "hotel",
+   "kelompok": "E",
+   "variabel": "Segmen hotel",
+   "OR per 1 SD": 1.0756424030239857,
+   "CI 95% bawah": 0.9290023790150893,
+   "CI 95% atas": 1.2454290810426676,
+   "p (klaster)": 0.32949666851564385,
+   "p (tanpa klaster)": 0.21435456074760306,
+   "p Holm": 1.0,
+   "q FDR": 0.5271946696250301,
+   "arah teramati": "+",
+   "dugaan arah": "?",
+   "sig. (Holm<0,05)": "tidak"
+  },
+  {
+   "kode": "musim_ramadan",
+   "kelompok": "E",
+   "variabel": "Porsi Ramadan di periode tunggu",
+   "OR per 1 SD": 1.020363869787105,
+   "CI 95% bawah": 0.8898307799798858,
+   "CI 95% atas": 1.1700454178382664,
+   "p (klaster)": 0.772848422356841,
+   "p (tanpa klaster)": 0.7048013965694119,
+   "p Holm": 1.0,
+   "q FDR": 0.9511980582853428,
+   "arah teramati": "+",
+   "dugaan arah": "?",
+   "sig. (Holm<0,05)": "tidak"
+  }
+ ],
+ "gain": [
+  {
+   "dihubungi (% teratas)": 5,
+   "jumlah observasi": 394,
+   "berhenti tertangkap": 175,
+   "% berhenti tertangkap (recall)": 32.833020637898684,
+   "precision (%)": 44.41624365482234,
+   "lift": 6.566604127579737
+  },
+  {
+   "dihubungi (% teratas)": 10,
+   "jumlah observasi": 788,
+   "berhenti tertangkap": 290,
+   "% berhenti tertangkap (recall)": 54.409005628517825,
+   "precision (%)": 36.80203045685279,
+   "lift": 5.440900562851782
+  },
+  {
+   "dihubungi (% teratas)": 15,
+   "jumlah observasi": 1182,
+   "berhenti tertangkap": 377,
+   "% berhenti tertangkap (recall)": 70.73170731707317,
+   "precision (%)": 31.89509306260575,
+   "lift": 4.715447154471544
+  },
+  {
+   "dihubungi (% teratas)": 20,
+   "jumlah observasi": 1576,
+   "berhenti tertangkap": 417,
+   "% berhenti tertangkap (recall)": 78.23639774859286,
+   "precision (%)": 26.45939086294416,
+   "lift": 3.911819887429643
+  },
+  {
+   "dihubungi (% teratas)": 30,
+   "jumlah observasi": 2364,
+   "berhenti tertangkap": 480,
+   "% berhenti tertangkap (recall)": 90.0562851782364,
+   "precision (%)": 20.304568527918782,
+   "lift": 3.0018761726078798
+  },
+  {
+   "dihubungi (% teratas)": 40,
+   "jumlah observasi": 3152,
+   "berhenti tertangkap": 508,
+   "% berhenti tertangkap (recall)": 95.30956848030019,
+   "precision (%)": 16.116751269035532,
+   "lift": 2.382739212007505
+  },
+  {
+   "dihubungi (% teratas)": 50,
+   "jumlah observasi": 3940,
+   "berhenti tertangkap": 523,
+   "% berhenti tertangkap (recall)": 98.12382739212008,
+   "precision (%)": 13.274111675126903,
+   "lift": 1.9624765478424013
+  }
+ ],
+ "oot": {
+  "Baseline recency saja": {
+   "ROC_AUC": 0.8436074834840223,
+   "PR_AUC": 0.33054746242947297,
+   "Brier": 0.07085595454930758,
+   "top10_capture": 0.5050300735645629,
+   "acuan_PR": 0.06929250002790224
+  },
+  "LR tanpa penanganan": {
+   "ROC_AUC": 0.902280664637961,
+   "PR_AUC": 0.40855408447909547,
+   "Brier": 0.05154666836937415,
+   "top10_capture": 0.5716946700608497,
+   "acuan_PR": 0.06929250002790224
+  }
+ },
+ "lingkungan": {
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "seed": 42,
+  "numpy": "2.2.6",
+  "pandas": "2.3.0",
+  "scikit-learn": "1.7.0",
+  "statsmodels": "0.15.0",
+  "imbalanced-learn": "0.14.0",
+  "scipy": "1.16.0"
+ }
+}
